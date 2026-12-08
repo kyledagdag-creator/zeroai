@@ -3,210 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>ZeroAI - AI Reels Generator</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  background: #0b0b0f;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px;
-  margin: 0;
-}
-
-.container {
-  max-width: 850px;
-  margin: auto;
-}
-
-h1 {
-  color: #c45aff;
-  font-size: 32px;
-}
-
-.subtitle {
-  color: #aaa;
-  margin-bottom: 30px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 250px;
-  background: #1a1a24;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 10px;
-  padding: 15px;
-  font-size: 15px;
-  resize: vertical;
-  outline: none;
-}
-
-textarea:focus {
-  border-color: #b000ff;
-}
-
-button {
-  padding: 13px 20px;
-  background: #9000cc;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  margin: 8px 4px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #b000ff;
-}
-
-.secondary {
-  background: #252535;
-}
-
-#result {
-  margin-top: 30px;
-  text-align: left;
-}
-
-.part-card {
-  background: #181822;
-  border: 1px solid #383844;
-  border-left: 4px solid #b000ff;
-  border-radius: 10px;
-  padding: 18px;
-  margin-bottom: 20px;
-}
-
-.part-card h2 {
-  color: #d28aff;
-}
-
-.scene {
-  background: #22222e;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 12px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.scene h3 {
-  color: #ffd34e;
-}
-
-.info {
-  color: #aaa;
-  font-size: 13px;
-  margin-top: 20px;
-}
-
-.hidden {
-  display: none;
-}
-
-.footer {
-  color: #666;
-  margin-top: 50px;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{background:#0b0b0f;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:20px;margin:0}
+.container{max-width:850px;margin:auto}
+h1{color:#c45aff;font-size:36px;margin:24px 0 12px}
+.subtitle{color:#aaa;margin-bottom:34px;line-height:1.5}
+textarea{width:100%;min-height:280px;background:#1a1a24;color:#fff;border:1px solid #444;border-radius:12px;padding:16px;font-size:16px;line-height:1.5;resize:vertical;outline:none}
+textarea:focus{border-color:#b000ff}
+button{padding:14px 20px;background:#9000cc;color:#fff;border:0;border-radius:9px;margin:9px 4px;font-size:16px;cursor:pointer}
+button:hover{background:#b000ff}
+.secondary{background:#252535}
+#result{margin-top:28px;text-align:left}
+.part-card{background:#181822;border:1px solid #383844;border-left:4px solid #b000ff;border-radius:12px;padding:18px;margin-bottom:18px}
+.part-card h2{color:#d28aff;margin-top:0}
+.scene{background:#22222e;padding:15px;border-radius:9px;margin-top:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.scene h3{color:#ffd34e;margin:0 0 8px}
+.info{color:#aaa;font-size:13px;margin-top:20px;line-height:1.5}
+.hidden{display:none}
+.footer{color:#666;margin-top:50px;font-size:12px}
+.status{color:#cfa2ff;margin-top:14px;font-size:14px}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
-<h1>ZEROAI</h1>
-
-<p class="subtitle">
-AI Reels Generator | Turn Stories Into Cinematic Reels
-</p>
-
-<h3>Enter Your Story or Topic</h3>
-
-<textarea id="story"
-placeholder="Paste your complete story here...
-
-Example:
-PART 1 - THE BEGINNING
-
-Scene 1 - Night
-
-Narrator:
-It was a normal night...
-
-DIALOGUE:
-Who are you?"></textarea>
-
-<br>
-
-<button onclick="generateVideo()">
-Generate Reel
-</button>
-
-<button class="secondary" onclick="clearStory()">
-Clear
-</button>
-
-<div id="result"></div>
-
-<div id="actions" class="hidden">
-
-<button onclick="copyStory()">
-Copy Generated Script
-</button>
-
-<button onclick="downloadStory()">
-Download Script
-</button>
-
+  <h1>ZEROAI</h1>
+  <p class="subtitle">AI Reels Generator | Turn Stories Into Cinematic Reels</p>
+  <h3>Enter Your Story or Topic</h3>
+  <textarea id="story" placeholder="Paste your complete story here..."></textarea>
+  <br>
+  <button id="generateBtn" type="button">Generate Reel</button>
+  <button class="secondary" id="clearBtn" type="button">Clear</button>
+  <p id="status" class="status" aria-live="polite"></p>
+  <div id="result"></div>
+  <div id="actions" class="hidden">
+    <button id="copyBtn" type="button">Copy Generated Script</button>
+    <button id="downloadBtn" type="button">Download Script</button>
+  </div>
+  <p class="footer">ZEROAI © 2026 | AI REELS GENERATOR</p>
 </div>
-
-<p class="footer">
-ZEROAI © 2026 | AI REELS GENERATOR
-</p>
-
-</div>
-
 <script>
+"use strict";
 
 let generatedText = "";
 
-function generateVideo() {
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
 
-  let story = document.getElementById("story").value.trim();
+function splitIntoFive(text) {
+  const paragraphs = text.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  if (paragraphs.length <= 1) {
+    const words = text.trim().split(/\s+/);
+    const size = Math.ceil(words.length / 5);
+    return Array.from({length: Math.min(5, Math.ceil(words.length / size))},
+      (_, i) => words.slice(i * size, (i + 1) * size).join(" "));
+  }
+  const groups = Array.from({length: 5}, () => []);
+  paragraphs.forEach((p, i) => groups[Math.min(4, Math.floor(i * 5 / paragraphs.length))].push(p));
+  return groups.filter(group => group.length).map(group => group.join("\n\n"));
+}
+
+function getParts(story) {
+  const content = story.replace(/VIDEO EDITING STYLE:[\s\S]*/i, "").trim();
+  const matches = [...content.matchAll(/^\s*PART\s+(\d+)\s*[-–—:]\s*(.*)$/gim)];
+
+  if (matches.length) {
+    return matches.map((match, index) => {
+      const start = match.index;
+      const end = index + 1 < matches.length ? matches[index + 1].index : content.length;
+      const heading = match[0].trim();
+      const body = content.slice(start + match[0].length, end).trim();
+      return {title: heading, body: body || "(No scene text found in this part.)"};
+    });
+  }
+
+  return splitIntoFive(content).map((body, i) => ({
+    title: `PART ${i + 1}`,
+    body
+  }));
+}
+
+function getScenes(body) {
+  const matches = [...body.matchAll(/^\s*(SCENE\s*\d+[^:\n]*|FINAL SCENE)\s*:?\s*$/gim)];
+  if (!matches.length) return [{title:"SCENE", body}];
+
+  const scenes = [];
+  matches.forEach((match, index) => {
+    const start = match.index;
+    const end = index + 1 < matches.length ? matches[index + 1].index : body.length;
+    const contentStart = start + match[0].length;
+    scenes.push({title:match[0].trim().replace(/:$/, ""), body:body.slice(contentStart, end).trim()});
+  });
+  if (body.slice(0, matches[0].index).trim()) {
+    scenes.unshift({title:"INTRO", body:body.slice(0, matches[0].index).trim()});
+  }
+  return scenes;
+}
+
+function generateVideo() {
+  const story = document.getElementById("story").value.trim();
+  const result = document.getElementById("result");
+  const status = document.getElementById("status");
+  const actions = document.getElementById("actions");
+
+  result.innerHTML = "";
+  actions.classList.add("hidden");
+  generatedText = "";
 
   if (!story) {
-    alert("Please enter your story first!");
+    status.textContent = "Please paste your story first.";
     return;
   }
 
-  let result = document.getElementById("result");
+  try {
+    const parts = getParts(story);
+    let output = "";
 
-  result.innerHTML = "";
+    parts.forEach((part, index) => {
+      output += `${part.title}\n\n`;
+      const card = document.createElement("section");
+      card.className = "part-card";
 
-  // Detect video editing style
+      const heading = document.createElement("h2");
+      heading.textContent = part.title || `PART ${index + 1}`;
+      card.appendChild(heading);
 
-  let style = story.match(
-    /VIDEO EDITING STYLE:[\s\S]*/i
-  );
+      const scenes = getScenes(part.body);
+      scenes.forEach((scene, sceneIndex) => {
+        const box = document.createElement("div");
+        box.className = "scene";
+        const sceneHeading = document.createElement("h3");
+        sceneHeading.textContent = scene.title || `SCENE ${sceneIndex + 1}`;
+        const sceneBody = document.createElement("div");
+        sceneBody.textContent = scene.body || "(No additional description.)";
+        box.appendChild(sceneHeading);
+        box.appendChild(sceneBody);
+        card.appendChild(box);
+        output += `${scene.title}\n${scene.body}\n\n`;
+      });
 
-  let content = story.replace(
-    /VIDEO EDITING STYLE:[\s\S]*/i,
-    ""
-  ).trim();
+      result.appendChild(card);
+      output += "\n";
+    });
 
-  // Detect individual parts
+    generatedText = output.trim();
+    status.textContent = `Successfully organized your story into ${parts.length} part(s).`;
+    actions.classList.remove("hidden");
+    result.scrollIntoView({behavior:"smooth", block:"start"});
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Something went wrong. Please check your story and try again.";
+  }
+}
 
-  let parts = content.split(
-    /(?=PART\s+\d+\s*[-–—:])/i
-  ).filter
+function clearStory() {
+  document.getElementById("story").value = "";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("status").textContent = "";
+  document.getElementById("actions").classList.add("hidden");
+  generatedText = "";
+}
+
+async function copyStory() {
+  if (!generatedText) return;
+  try {
+    await navigator.clipboard.writeText(generatedText);
+    document.getElementById("status").textContent = "Generated script copied!";
+  } catch (error) {
+    const temp = document.createElement("textarea");
+    temp.value = generatedText;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    temp.remove();
+    document.getElementById("status").textContent = "Generated script copied!";
+  }
+}
+
+function downloadStory() {
+  if (!generatedText) return;
+  const blob = new Blob([generatedText], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "zeroai-generated-script.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  document.getElementById("status").textContent = "Script download started.";
+}
+
+document.getElementById("generateBtn").addEventListener("click", generateVideo);
+document.getElementById("clearBtn").addEventListener("click", clearStory);
+document.getElementById("copyBtn").addEventListener("click", copyStory);
+document.getElementById("downloadBtn").addEventListener("click", downloadStory);
+</script>
+</body>
+</html>
