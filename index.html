@@ -1,47 +1,151 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>AI Reels Generator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZeroAI - AI Reels Generator</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #111;
+  background: #0b0b0f;
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   text-align: center;
   padding: 20px;
+  margin: 0;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+h1 {
+  color: #c45aff;
+  font-size: 32px;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 30px;
 }
 
 textarea {
-  width: 90%;
-  height: 120px;
-  padding: 10px;
+  width: 100%;
+  min-height: 250px;
+  background: #1a1a24;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 15px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #b000ff;
 }
 
 button {
-  padding: 15px;
-  background: purple;
+  padding: 13px 20px;
+  background: #9000cc;
   color: white;
   border: none;
   border-radius: 8px;
-  margin-top: 15px;
+  margin: 8px 4px;
+  font-size: 15px;
+  cursor: pointer;
 }
 
-video {
-  width: 90%;
+button:hover {
+  background: #b000ff;
+}
+
+.secondary {
+  background: #252535;
+}
+
+#result {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.part-card {
+  background: #181822;
+  border: 1px solid #383844;
+  border-left: 4px solid #b000ff;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.part-card h2 {
+  color: #d28aff;
+}
+
+.scene {
+  background: #22222e;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.scene h3 {
+  color: #ffd34e;
+}
+
+.info {
+  color: #aaa;
+  font-size: 13px;
   margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #666;
+  margin-top: 50px;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<h1>AI Reels Generator</h1>
+<div class="container">
 
-<p>Enter your story or topic:</p>
+<h1>ZEROAI</h1>
+
+<p class="subtitle">
+AI Reels Generator | Turn Stories Into Cinematic Reels
+</p>
+
+<h3>Enter Your Story or Topic</h3>
 
 <textarea id="story"
-placeholder="Write your story here..."></textarea>
+placeholder="Paste your complete story here...
+
+Example:
+PART 1 - THE BEGINNING
+
+Scene 1 - Night
+
+Narrator:
+It was a normal night...
+
+DIALOGUE:
+Who are you?"></textarea>
 
 <br>
 
@@ -49,21 +153,60 @@ placeholder="Write your story here..."></textarea>
 Generate Reel
 </button>
 
-<p id="result"></p>
+<button class="secondary" onclick="clearStory()">
+Clear
+</button>
+
+<div id="result"></div>
+
+<div id="actions" class="hidden">
+
+<button onclick="copyStory()">
+Copy Generated Script
+</button>
+
+<button onclick="downloadStory()">
+Download Script
+</button>
+
+</div>
+
+<p class="footer">
+ZEROAI © 2026 | AI REELS GENERATOR
+</p>
+
+</div>
 
 <script>
-function generateVideo() {
-  let story = document.getElementById("story").value;
 
-  if (story.trim() === "") {
-    alert("Please enter a story!");
+let generatedText = "";
+
+function generateVideo() {
+
+  let story = document.getElementById("story").value.trim();
+
+  if (!story) {
+    alert("Please enter your story first!");
     return;
   }
 
-  document.getElementById("result").innerHTML =
-  "Your story is ready! Next step: video generation.";
-}
-</script>
+  let result = document.getElementById("result");
 
-</body>
-</html>
+  result.innerHTML = "";
+
+  // Detect video editing style
+
+  let style = story.match(
+    /VIDEO EDITING STYLE:[\s\S]*/i
+  );
+
+  let content = story.replace(
+    /VIDEO EDITING STYLE:[\s\S]*/i,
+    ""
+  ).trim();
+
+  // Detect individual parts
+
+  let parts = content.split(
+    /(?=PART\s+\d+\s*[-–—:])/i
+  ).filter
