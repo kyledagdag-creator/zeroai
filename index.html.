@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Reels Generator</title>
+
+<style>
+body {
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+
+textarea {
+  width: 90%;
+  height: 120px;
+  padding: 10px;
+}
+
+button {
+  padding: 15px;
+  background: purple;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+video {
+  width: 90%;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>AI Reels Generator</h1>
+
+<p>Enter your story or topic:</p>
+
+<textarea id="story"
+placeholder="Write your story here..."></textarea>
+
+<br>
+
+<button onclick="generateVideo()">
+Generate Reel
+</button>
+
+<p id="result"></p>
+
+<script>
+function generateVideo() {
+  let story = document.getElementById("story").value;
+
+  if (story.trim() === "") {
+    alert("Please enter a story!");
+    return;
+  }
+
+  document.getElementById("result").innerHTML =
+  "Your story is ready! Next step: video generation.";
+}
+</script>
+
+</body>
+</html>
